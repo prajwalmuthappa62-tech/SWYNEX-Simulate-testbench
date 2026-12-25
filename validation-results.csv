@@ -1,0 +1,5 @@
+test_id,test_type,input_case,expected_result,observed_result,status,evidence
+V01,Normal case (T08),"rst=0, en=1, input_a=1, input_b=1","out=1 after posedge clk","out=1 after posedge clk",PASS,"Icarus Verilog simulation log: [PASS] T08"
+V02,Reset override (T16),"rst=1, en=1, input_a=1, input_b=1","out=0 after posedge clk","out=0 after posedge clk",PASS,"Icarus Verilog simulation log: [PASS] T16"
+V03,Exhaustive truth table (T01-T16),"All 16 4-bit input combinations","All 16 outputs match (~rst) & en & a & b","16 PASSED, 0 FAILED",PASS,"Icarus Verilog simulation log: tb_digital_controller.v & waveform.png"
+V04,Missing-input edge case,"rst=0, en=1, input_a=1'bx, input_b=1 (synthetic)","Unknown state (X) propagates instead of defaulting to 0","out=x observed",PASS,"Icarus Verilog simulation log: [INFO] EDGE_MISSING & waveform.png"
